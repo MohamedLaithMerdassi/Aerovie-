@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AeroVie – Chaque réduction compte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#053f47;--teal:#0c7a77;--mint:#8fd9c8;--paper:#f2f6f5;--ink:#123a3e;--coral:#ff7b5c;--card:#fff;--muted:#4b6d70;--bg:var(--paper);--fg:var(--ink);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04292f;--fg:#e6f3f0;--card:#073c43;--muted:#9cc7c1}}
+:root[data-theme="dark"]{--bg:#04292f;--fg:#e6f3f0;--card:#073c43;--muted:#9cc7c1}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.05rem/1.65 "Open Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Montserrat,"Segoe UI",sans-serif;line-height:1.1;margin:0 0 .6em}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+p{max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.4rem}
+section{padding:5.5rem 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 1.3rem Montserrat,sans-serif;text-decoration:none;letter-spacing:-.02em}
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.9rem 1.7rem;font:600 1rem "Open Sans",sans-serif;background:var(--mint);color:var(--deep);text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:#fff;border:2px solid var(--mint)}
+.hero{background:radial-gradient(1200px 600px at 80% 20%,#0b5a5c 0%,var(--deep) 60%);color:#fff;overflow:hidden;padding:4rem 0 5rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.2em}
+.hero .tag{font:600 clamp(1.1rem,2.2vw,1.5rem) Montserrat,sans-serif;color:var(--mint);margin-bottom:1rem}
+.hero p{color:#cfe8e3}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+.stage{position:relative;height:460px;display:grid;place-items:center}
+.stage svg{width:100%;height:100%;overflow:visible}
+.smoke{fill:none;stroke:var(--mint);stroke-width:2.5;stroke-linecap:round;opacity:.5;stroke-dasharray:6 14;animation:drift 9s linear infinite}
+.smoke.b{animation-duration:13s;opacity:.3}
+@keyframes drift{to{stroke-dashoffset:-400}}
+.float{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem}
+.pillar{background:var(--card);border-radius:28px;padding:2rem}
+.pillar:nth-child(2){background:var(--mint);color:var(--deep);border-radius:28px 28px 28px 80px}
+.pillar:nth-child(3){background:var(--teal);color:#fff;border-radius:80px 28px 28px 28px}
+.pillar h3{font-size:1.3rem}
+.device{background:var(--deep);color:#fff}
+.device .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.feat{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.7rem}
+.feat li{background:rgba(255,255,255,.07);border-left:4px solid var(--mint);padding:.9rem 1.2rem;border-radius:0 14px 14px 0;font-weight:600}
+.note{font-size:.85rem;color:var(--muted)}
+.device .note{color:var(--mint)}
+.sim{background:var(--card);border-radius:36px;padding:2.4rem;display:grid;grid-template-columns:.9fr 1.1fr;gap:2.4rem;margin-top:2rem;box-shadow:0 20px 50px -25px rgba(5,63,71,.45)}
+label{display:block;font-weight:600;margin:1.2rem 0 .3rem}
+output{color:var(--teal);font-family:Montserrat,sans-serif;font-weight:800}
+:root[data-theme="dark"] output{color:var(--mint)}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:230px;border-bottom:2px solid var(--teal);padding-bottom:0}
+.bar{flex:1;background:linear-gradient(var(--mint),var(--teal));border-radius:10px 10px 0 0;position:relative;transition:height .4s;min-height:4px}
+.bar span{position:absolute;top:-1.5rem;left:0;right:0;text-align:center;font:600 .8rem Montserrat,sans-serif}
+.axis{display:flex;gap:10px;font-size:.8rem;color:var(--muted)}.axis span{flex:1;text-align:center}
+.kpis{display:flex;gap:2rem;margin-top:1.4rem;flex-wrap:wrap}
+.kpis b{display:block;font:800 1.8rem Montserrat,sans-serif;color:var(--teal)}
+:root[data-theme="dark"] .kpis b{color:var(--mint)}
+.quote{background:var(--deep);color:#fff;text-align:center}
+.quote blockquote{font:600 clamp(1.4rem,3.5vw,2.4rem)/1.3 Montserrat,sans-serif;margin:0 auto;max-width:24ch;text-wrap:balance}
+.quote p{margin:1.4rem auto 0;color:var(--mint)}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;position:relative}
+.road::before{content:"";position:absolute;left:5%;right:5%;top:26px;height:4px;background:var(--mint);border-radius:4px}
+.step{position:relative;padding-top:64px}
+.dot{position:absolute;top:0;left:0;width:54px;height:54px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:800 1.1rem Montserrat,sans-serif}
+.step:last-child .dot{background:var(--coral)}
+.step small{color:var(--teal);font-weight:600}
+:root[data-theme="dark"] .step small{color:var(--mint)}
+.wait{background:linear-gradient(135deg,var(--teal),var(--deep));color:#fff;text-align:center}
+.wait p{margin:0 auto 1.6rem;color:#d3ece7}
+.mail{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.mail input[type=email]{padding:.9rem 1.3rem;border-radius:999px;border:0;min-width:min(320px,100%);font:1rem "Open Sans",sans-serif}
+.check{display:flex;gap:.6rem;justify-content:center;font-size:.9rem;margin-top:1rem;align-items:flex-start;text-align:left;max-width:520px;margin-inline:auto}
+#msg{margin-top:1rem;font-weight:600;color:var(--mint);min-height:1.6rem}
+footer{background:#032a30;color:#a9cfc9;padding:2.4rem 0;font-size:.85rem}
+footer .wrap{display:flex;gap:2rem;justify-content:space-between;flex-wrap:wrap}
+#gate{position:fixed;inset:0;z-index:100;background:var(--deep);color:#fff;display:grid;place-items:center;text-align:center;padding:1.5rem}
+#gate[hidden]{display:none}
+#gate div{max-width:440px}
+#gate h2{font-size:2.2rem}
+#gate .cta{justify-content:center}
+@media(max-width:820px){nav ul{display:none}.hero .wrap,.device .wrap,.sim{grid-template-columns:1fr}.pillars,.road{grid-template-columns:1fr}.road::before{display:none}.stage{height:340px}section{padding:4rem 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div>
+    <h2 id="gt">Site réservé aux adultes fumeurs</h2>
+    <p style="margin-inline:auto">AeroVie est un concept destiné aux personnes majeures qui fument. Confirmez votre âge pour continuer.</p>
+    <div class="cta"><button class="btn" id="yes">J’ai 18 ans ou plus</button><button class="btn alt" id="no">J’ai moins de 18 ans</button></div>
+    <p class="note" id="gmsg" style="color:var(--mint);margin:1rem auto 0"></p>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">AeroVie</a>
+    <ul><li><a href="#idee">L’idée</a></li><li><a href="#objet">L’objet</a></li><li><a href="#suivi">Suivi</a></li><li><a href="#parcours">Parcours</a></li></ul>
+    <a class="btn" href="#attente" style="padding:.55rem 1.2rem">Liste d’attente</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="tag">Chaque réduction compte.</div>
+      <h1>AeroVie</h1>
+      <p style="font-size:1.2rem">Un objet intuitif qui reprend le geste familier, et des repères clairs pour réduire à votre rythme. Sans promesse médicale, sans culpabilisation.</p>
+      <div class="cta"><a class="btn" href="#attente">Rejoindre la liste d’attente</a><a class="btn alt" href="#suivi">Essayer le simulateur</a></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 400 460">
+        <defs>
+          <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#0b4f56"/><stop offset=".5" stop-color="#2f8f8c"/><stop offset="1" stop-color="#0a4a51"/></linearGradient>
+        </defs>
+        <path class="smoke" d="M200 130 C120 90 280 60 190 10"/>
+        <path class="smoke b" d="M215 135 C300 100 130 70 230 0"/>
+        <path class="smoke b" d="M185 140 C90 120 150 60 100 20"/>
+        <g class="float">
+          <rect x="172" y="120" width="56" height="34" rx="8" fill="#8fd9c8"/>
+          <rect x="140" y="148" width="120" height="290" rx="52" fill="url(#body)"/>
+          <rect x="140" y="148" width="120" height="70" rx="40" fill="#8fd9c8" opacity=".25"/>
+          <rect x="236" y="250" width="10" height="34" rx="5" fill="#8fd9c8"/>
+          <rect x="196" y="330" width="8" height="26" rx="4" fill="#fff" opacity=".9"/>
+        </g>
+        <ellipse cx="200" cy="448" rx="90" ry="9" fill="#000" opacity=".25"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="idee">
+  <div class="wrap">
+    <h2>Accompagner la réduction,<br>sans promettre l’impossible</h2>
+    <p>Pour beaucoup de fumeurs, le geste compte autant que la nicotine. AeroVie part de ce constat : reproduire le rituel autrement, pour soutenir une réduction progressive.</p>
+    <div class="pillars">
+      <div class="pillar"><h3>Rituel</h3><p>Conserver une gestuelle familière pour réduire la rupture.</p></div>
+      <div class="pillar"><h3>Repères</h3><p>Visualiser sa consommation et fixer un rythme personnel.</p></div>
+      <div class="pillar"><h3>Sobriété</h3><p>Une expérience simple, sans codes médicaux ni culpabilisation.</p></div>
+    </div>
+    <p class="note" style="margin-top:1.6rem">AeroVie n’est ni un médicament, ni une méthode de guérison.</p>
+  </div>
+</section>
+
+<section class="device" id="objet">
+  <div class="wrap">
+    <div>
+      <h2>Un geste familier.<br>Une expérience repensée.</h2>
+      <ul class="feat">
+        <li>Activation intuitive</li>
+        <li>Tirage régulier et discret</li>
+        <li>Cartouche remplaçable</li>
+        <li>Suivi d’usage dans l’application</li>
+      </ul>
+      <p class="note" style="margin-top:1.2rem">Concept produit : fonctionnalités à valider techniquement et réglementairement.</p>
+    </div>
+    <svg viewBox="0 0 360 380" role="img" aria-label="Illustration du dispositif AeroVie et de sa cartouche" style="width:100%;max-height:420px">
+      <rect x="20" y="20" width="320" height="340" rx="40" fill="#e6efee"/>
+      <rect x="110" y="50" width="76" height="290" rx="36" fill="#0e5b66"/>
+      <rect x="110" y="50" width="76" height="46" rx="23" fill="#8fd9c8"/>
+      <rect x="132" y="150" width="9" height="30" rx="4" fill="#8fd9c8"/>
+      <rect x="236" y="230" width="52" height="110" rx="10" fill="#b9c9c8"/>
+      <rect x="236" y="200" width="52" height="40" rx="14" fill="#8fd9c8"/>
+      <rect x="254" y="262" width="16" height="50" rx="4" fill="#5d7472"/>
+    </svg>
+  </div>
+</section>
+
+<section id="suivi">
+  <div class="wrap">
+    <h2>Fixez votre rythme.<br>Visualisez la trajectoire.</h2>
+    <p>Un aperçu de ce que ferait le suivi dans l’application. Réglez votre point de départ et la baisse hebdomadaire que vous jugez réaliste.</p>
+    <div class="sim">
+      <div>
+        <label for="s1">Cigarettes par jour aujourd’hui : <output id="o1">15</output></label>
+        <input type="range" id="s1" min="5" max="30" value="15">
+        <label for="s2">Baisse par semaine : <output id="o2">10</output> %</label>
+        <input type="range" id="s2" min="3" max="25" value="10">
+        <div class="kpis">
+          <div><b id="k1">0</b>cig./jour en semaine 8</div>
+          <div><b id="k2">0 DT</b>économisés sur 8 semaines*</div>
+        </div>
+        <p class="note" style="margin-top:1rem">*Estimation indicative sur la base de 0,40 DT par cigarette (paquet de 20 à environ 8 DT). Simulation pédagogique, pas un avis médical.</p>
+      </div>
+      <div>
+        <div class="bars" id="bars" role="img" aria-label="Évolution prévue du nombre de cigarettes par jour sur 8 semaines"></div>
+        <div class="axis" id="axis"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>« Je veux réduire à mon rythme, sans changer toute ma routine. »</blockquote>
+    <p>Adultes fumeurs de 25 à 45 ans · discrétion, simplicité, maîtrise du budget</p>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <h2>4 semaines pour installer<br>la confiance avant le lancement</h2>
+    <div class="road">
+      <div class="step"><div class="dot">1</div><small>S–4</small><h3>Éveiller</h3><p>Teaser visuel, page d’attente, premiers contenus pédagogiques.</p></div>
+      <div class="step"><div class="dot">2</div><small>S–3</small><h3>Expliquer</h3><p>Démonstration du concept, FAQ, contenus sur l’usage responsable.</p></div>
+      <div class="step"><div class="dot">3</div><small>S–2</small><h3>Prouver</h3><p>Tests utilisateurs encadrés, retours d’expérience, créateurs adultes.</p></div>
+      <div class="step"><div class="dot">4</div><small>S–1</small><h3>Activer</h3><p>Compte à rebours, e-mail de lancement, retargeting qualifié.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wait" id="attente">
+  <div class="wrap">
+    <h2>Gardez le cap avec nous</h2>
+    <p>Inscrivez-vous pour suivre l’avancement du projet et participer aux prochains tests encadrés.</p>
+    <div class="mail">
+      <input type="email" id="em" placeholder="Votre adresse e-mail" aria-label="Adresse e-mail" autocomplete="email">
+      <button class="btn" id="go">Rejoindre la liste</button>
+    </div>
+    <label class="check" style="font-weight:400"><input type="checkbox" id="ok"> Je confirme être majeur(e) et fumeur(se), et j’accepte de recevoir des informations sur AeroVie.</label>
+    <div id="msg" role="status"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">AeroVie</b><br>Projet pédagogique · Marketing digital, 2<sup>e</sup> année<br>Concept fictif : aucun produit n’est en vente.</div>
+    <div style="max-width:46ch">Réservé aux adultes fumeurs. Ce dispositif n’est ni un médicament, ni une méthode de sevrage ou de guérison. Fumer nuit gravement à la santé : pour être accompagné dans l’arrêt, parlez-en à un professionnel de santé (Tabac Info Service : 3989).</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var g=document.getElementById('gate');
+  try{if(sessionStorage.getItem('av18')==='1')g.hidden=true}catch(e){}
+  document.getElementById('yes').onclick=function(){g.hidden=true;try{sessionStorage.setItem('av18','1')}catch(e){}};
+  document.getElementById('no').onclick=function(){document.getElementById('gmsg').textContent='Ce contenu n’est pas destiné aux mineurs. Merci de quitter cette page.'};
+
+  var s1=document.getElementById('s1'),s2=document.getElementById('s2');
+  function draw(){
+    var n=+s1.value,r=+s2.value/100,bars=document.getElementById('bars'),ax=document.getElementById('axis');
+    document.getElementById('o1').textContent=n;document.getElementById('o2').textContent=s2.value;
+    bars.innerHTML='';ax.innerHTML='';var total=0,v=n,last=n;
+    for(var w=1;w<=8;w++){
+      v=n*Math.pow(1-r,w-1);last=v;total+=(n-v)*7;
+      var b=document.createElement('div');b.className='bar';b.style.height=Math.max(2,(v/30)*100)+'%';
+      b.innerHTML='<span>'+Math.round(v)+'</span>';bars.appendChild(b);
+      var a=document.createElement('span');a.textContent='S'+w;ax.appendChild(a);
+    }
+    document.getElementById('k1').textContent=Math.round(last);
+    document.getElementById('k2').textContent=Math.round(total*0.4)+' DT';
+  }
+  s1.oninput=s2.oninput=draw;draw();
+
+  document.getElementById('go').onclick=function(){
+    var m=document.getElementById('msg'),e=document.getElementById('em').value.trim();
+    if(!/^\S+@\S+\.\S+$/.test(e)){m.textContent='Saisissez une adresse e-mail valide.';return}
+    if(!document.getElementById('ok').checked){m.textContent='Cochez la confirmation pour continuer.';return}
+    m.textContent='Merci ! Dans cette démo, votre adresse n’est pas enregistrée.';
+  };
+})();
+</script>
+</body>
+</html>
